@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: ecommerce_db
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-dev-postgres}
+      POSTGRES_PASSWORD: local-dev-postgres
     ports:
       - "5432:5432"
     volumes:
@@ -45,8 +45,9 @@ services:
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/ecommerce/protocol/openid-connect/certs
       KEYCLOAK_CLIENT_SECRET: local-dev-private-app-secret
       MEDIA_LOCATION: /app/media/
+      MEDIA_BASE_URI: http://localhost:1334
     ports:
-      - "1333:1333"
+      - "1334:1333"
     volumes:
       - app_media:/app/media
     depends_on:
